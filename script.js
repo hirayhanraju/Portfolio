@@ -109,3 +109,80 @@
   addEventListener('scroll', spy, { passive: true }); spy();
 })();
 
+
+/* Case study image lightbox: click any case image to view it large */
+(function () {
+  const imgs = [...document.querySelectorAll('.cs-page img.pan')];
+  if (!imgs.length) return;
+  const ic = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  const lb = document.createElement('div');
+  lb.className = 'lb';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.setAttribute('aria-hidden', 'true');
+  lb.setAttribute('aria-label', 'Image viewer');
+  lb.innerHTML = `<button class="lb-btn lb-x" type="button" aria-label="Close">${ic('M6 6l12 12M18 6L6 18')}</button>
+<button class="lb-btn lb-prev" type="button" aria-label="Previous image">${ic('M15 6l-6 6 6 6')}</button>
+<figure class="lb-fig"><img alt=""><figcaption></figcaption></figure>
+<button class="lb-btn lb-next" type="button" aria-label="Next image">${ic('M9 6l6 6-6 6')}</button>
+<span class="lb-count"></span>`;
+  document.body.appendChild(lb);
+  const big = lb.querySelector('img'), cap = lb.querySelector('figcaption'), count = lb.querySelector('.lb-count');
+  let cur = 0, last = null;
+
+  const show = i => {
+    cur = (i + imgs.length) % imgs.length;
+    const im = imgs[cur];
+    big.src = im.currentSrc || im.src;
+    big.alt = im.alt || '';
+    const fc = im.closest('figure') && im.closest('figure').querySelector('figcaption');
+    cap.textContent = fc ? fc.textContent : '';
+    cap.hidden = !fc;
+    count.textContent = (cur + 1) + ' / ' + imgs.length;
+  };
+  const open = i => {
+    last = document.activeElement;
+    show(i);
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('lb-lock');
+    lb.querySelector('.lb-x').focus({ preventScroll: true });
+  };
+  const close = () => {
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('lb-lock');
+    if (last) last.focus({ preventScroll: true });
+  };
+
+  imgs.forEach((im, i) => {
+    im.tabIndex = 0;
+    im.setAttribute('role', 'button');
+    im.setAttribute('aria-label', 'View larger: ' + (im.alt || 'image'));
+    im.addEventListener('click', () => open(i));
+    im.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+  });
+  lb.querySelector('.lb-x').addEventListener('click', close);
+  lb.querySelector('.lb-prev').addEventListener('click', () => show(cur - 1));
+  lb.querySelector('.lb-next').addEventListener('click', () => show(cur + 1));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-fig')) close(); });
+  addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') show(cur + 1);
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'Tab') { // keep focus inside the viewer
+      const f = [...lb.querySelectorAll('button')];
+      const i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+  let sx = null;
+  lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+  });
+})();

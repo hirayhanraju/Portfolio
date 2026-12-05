@@ -2,7 +2,7 @@
   --bg:#fafafa; --fg:#141414; --body:#494949; --muted:#7a7a7a; --meta:#737373; --label:#6f6f6f;
   --pill:#efefef; --pill-hover:#e4e4e4; --line:#e5e5e5; --card:#f3f3f2; --surface:#ffffff;
   --btn:#171717; --btn-fg:#fafafa; --hl:#e7dcff;
-  --font:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; --dm:var(--font);
+  --font:Arial,"Helvetica Neue",Helvetica,sans-serif; --dm:var(--font);
 }
 .rr-dark{
   --bg:#0e0e0e; --fg:#f2f2f2; --body:#b4b4b4; --muted:#8a8a8a; --meta:#8c8c8c; --label:#8c8c8c;
@@ -367,16 +367,17 @@ body.has-wave .page{position:relative;z-index:1}
   .cs .dl{grid-template-columns:1fr 1fr;row-gap:16px}
   .fs h2{font-size:26px;line-height:32px}
 }
-/* Yosuite: DM Sans headings, 18px overview */
+/* Yosuite: headings, 18px overview */
 .dm .cs-title h1,.dm .fs h2{font-family:var(--dm)}
 .t18{font-family:var(--dm);font-size:18px;line-height:28px;color:#4d4d4d}
 .rr-dark .t18{color:#b0b0b0}
 
 /* ===== v3: centered pill nav, sky background, new hero ===== */
-.topnav{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:24px;padding:10px 20px;border-radius:100px;background:rgba(255,255,255,.4);border:1px solid #f3f4f6;-webkit-backdrop-filter:blur(7.5px);backdrop-filter:blur(7.5px);font-size:16px;line-height:24px;white-space:nowrap}
+.topnav{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:24px;padding:10px 20px;border-radius:100px;background:rgba(255,255,255,.5);border:1px solid #f3f4f6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:14px;line-height:20px;white-space:nowrap}
 .topnav a{color:#5a5c63;transition:color .2s}
 .topnav a:hover{color:#000}
-.topnav a.on{color:#000;font-weight:500}
+.topnav a.on{color:#000}
+.brand{position:absolute;top:31px;left:max(20px,calc(50% - 640px));z-index:50;font-size:24px;line-height:28px;letter-spacing:-.168px;color:#000;white-space:nowrap}
 .sky{position:absolute;top:0;left:0;right:0;height:568px;z-index:0;pointer-events:none;background:url(assets/bg-sky.webp) center top/1920px 568px no-repeat;mix-blend-mode:multiply}
 body.has-sky .page{position:relative;z-index:1;padding-top:106px}
 .hero{display:flex;flex-direction:column;gap:36px;padding-top:220px}
@@ -390,6 +391,7 @@ body.has-sky .page{position:relative;z-index:1;padding-top:106px}
 .social a svg{width:16px;height:16px}
 @media (max-width:760px){
   .topnav{gap:16px;padding:9px 16px;top:16px;font-size:14px}
+  .brand{display:none}
   .hero{padding-top:120px}
   .hero h1{font-size:30px;line-height:38px}
   .hero h1 br{display:none}
@@ -428,3 +430,27 @@ body.has-sky .page{position:relative;z-index:1;padding-top:106px}
 .yo .cs{grid-template-columns:180px minmax(0,1fr);gap:40px}
 .dmh .cs-title h1{font-family:var(--dm)}
 @media (max-width:1000px){.cs-page{padding-top:84px}}
+
+/* Image lightbox */
+.cs-page img.pan{cursor:zoom-in}
+.cs-page img.pan:focus-visible{outline:2px solid #2563eb;outline-offset:4px}
+.lb-lock,.lb-lock body{overflow:hidden}
+.lb{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:64px 88px;background:rgba(12,12,14,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.lb.open{opacity:1;visibility:visible}
+.lb-fig{margin:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.lb-fig img{max-width:100%;max-height:calc(100% - 34px);width:auto;height:auto;border-radius:12px;display:block;cursor:default;transform:scale(.98);transition:transform .2s}
+.lb.open .lb-fig img{transform:none}
+.lb-fig figcaption{color:#d4d4d8;font-size:14px;line-height:20px;text-align:center;max-width:720px}
+.lb-btn{position:absolute;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;transition:background .2s}
+.lb-btn:hover{background:rgba(255,255,255,.22)}
+.lb-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lb-x{top:16px;right:16px}
+.lb-prev{left:20px;top:50%;transform:translateY(-50%)}
+.lb-next{right:20px;top:50%;transform:translateY(-50%)}
+.lb-count{position:absolute;top:28px;left:50%;transform:translateX(-50%);color:#a1a1aa;font-size:13px;line-height:20px}
+@media (max-width:760px){
+  .lb{padding:64px 12px 88px}
+  .lb-prev,.lb-next{top:auto;bottom:24px;transform:none}
+  .lb-prev{left:calc(50% - 56px)}
+  .lb-next{right:calc(50% - 56px)}
+}
