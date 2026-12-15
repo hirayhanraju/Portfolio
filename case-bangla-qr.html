@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paying by QR, Without the Doubt — Rayhan Raju</title>
+<meta name="description" content="How Rayhan Raju designed Bangla QR payments at ride end, so passengers and drivers both see the same confirmed status.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=24">
+<script>try{localStorage.removeItem('rr-theme')}catch(e){}</script>
+</head>
+<body class="dm yo">
+<a href="/" class="brand" aria-label="Rayhan Raju — Home">Rayhan Raju</a>
+<nav class="topnav" aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/about">About</a>
+  <a href="https://dribbble.com/hirayhanraju" target="_blank" rel="noopener">Visuals</a>
+  <a href="https://drive.google.com/file/d/1BG3UXGlWHrdBLkJpEtNa-a2Io6GpRVyj/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+</nav>
+<div class="cs-page">
+<div class="cs">
+  <aside class="cs-side">
+    <a class="back" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M8.5 16.5S4 13.2 4 12s4.5-4.5 4.5-4.5"/></svg>Back</a>
+    <nav class="toc" aria-label="On this page">
+      <a href="#overview">Project Overview</a>
+      <a href="#problem">The problem</a>
+      <a href="#who">Who it's for</a>
+      <a href="#research">Research</a>
+      <a href="#plan">Action Plan</a>
+      <a href="#persona">Persona</a>
+      <a href="#flow">User Flow</a>
+      <a href="#decisions">Design Decisions</a>
+      <a href="#final">Final Design</a>
+      <a href="#trust">Trust Pattern</a>
+      <a href="#edge">Edge Cases</a>
+      <a href="#reflections">Reflections</a>
+    </nav>
+  </aside>
+  <main class="cs-main">
+    <header class="cs-top rise">
+      <div class="cs-title"><h1>Paying by QR, without the doubt</h1><p>How I made ride-end QR payments clear, so no one has to ask "did it go through?"</p></div>
+      <video class="pan hero-vid" autoplay muted loop playsinline preload="auto" poster="assets/qr-flow-poster.jpg?v=3" width="1060" height="658" aria-label="Passenger and driver screens moving through one Bangla QR payment, from ride end to confirmed">
+        <source src="assets/qr-flow-video-4k.mp4?v=3" type="video/mp4" media="(min-width: 1200px)">
+        <source src="assets/qr-flow-video.mp4?v=3" type="video/mp4">
+      </video>
+    </header>
+    <div class="dl dl3"><div><b>Role</b><span>Product Designer</span></div><div><b>Platform</b><span>Android, mid-range and low-end phones</span></div><div><b>Scope</b><span>Passenger and driver payment flows, including success, failure and low-network states</span></div></div>
+    <section class="ss first" id="overview">
+      <h2>Project Overview</h2>
+      <div class="c"><p class="t18">Passengers in Bangladesh still pay drivers mostly in cash, and it often goes wrong at the end of the ride. I noticed this problem and designed a fix: bring Bangla QR, the country's shared QR payment standard, into the app, so Passengers can pay without cash and both sides can trust what they see on screen.</p></div>
+    </section>
+    <section class="ss" id="problem">
+      <h2>The Problem</h2>
+      <div class="c">
+<p class="t16">Most Passengers pay drivers in cash. That works until the Passenger has no exact change, and then a simple ride ends in an awkward talk about a few taka. bKash helps, but only when the driver uses it too.</p>
+<p class="t16">Bangla QR fixes the matching problem: one code, any bank or MFS app. But a new payment method brings a new fear. A QR payment is invisible. You tap, and you just have to believe it worked.</p>
+<ul class="dots"><li>The Passenger isn't sure the money left his account.</li><li>The driver isn't sure the money reached his.</li><li>Both worry about fake confirmation screens.</li></ul>
+<p class="t16">So the real problem is not payment. It is trust, at the moment both people just want to be done.</p>
+      </div>
+    </section>
+    <section class="ss" id="who">
+      <h2>Who It's For</h2>
+      <div class="c">
+<p class="t16">Bangla QR is Bangladesh Bank's shared QR standard. It is not a wallet. One code can be scanned and paid from any participating bank or MFS app, and the money moves from the Passenger's own account to the driver's.</p>
+<ol class="ol"><li><b>No single provider in the design.</b><span>The Passenger pays from his own linked account, so screens say "linked account" and the receipt says "Bangla QR", never one brand.</span></li><li><b>Only the bank can say "paid".</b><span>The money moves outside our app, so our app can only report what the bank confirms.</span></li><li><b>Adoption is still growing.</b><span>People know cash and single-provider options like bKash better, so the flow has to explain itself as it goes.</span></li></ol>
+      </div>
+    </section>
+    <section class="ss" id="research">
+      <h2>Research</h2>
+      <div class="c">
+<p class="t16">I did not run interviews for this one. I looked at how payment at ride end works today, listed the pain points below, and designed around each one.</p>
+<div class="tblw"><table class="tbl ctr"><colgroup><col><col></colgroup><thead><tr><th>What I found</th><th>What it means for the design</th></tr></thead><tbody><tr><td>Passengers often have no exact change</td><td>Offer a cashless way that works for any bank or MFS app</td></tr><tr><td>Drivers are distracted and often on weak network</td><td>Status must be readable at a glance and survive a slow connection</td></tr><tr><td>Many drivers use low-end Android with small screens</td><td>Light screens, large buttons, one clear job per screen</td></tr><tr><td>Some drivers have low text literacy</td><td>Colour, shape and motion carry the meaning, not just words</td></tr><tr><td>Both sides fear fake confirmations</td><td>Only the bank can confirm. Nobody can mark a payment as paid</td></tr></tbody></table></div>
+      </div>
+    </section>
+    <section class="ss" id="plan">
+      <h2>Action Plan</h2>
+      <div class="c">
+<p class="t16">I set one goal for each side, then ranked what to protect first.</p>
+<div class="tblw"><table class="tbl"><colgroup><col style="width:145px"><col><col></colgroup><thead><tr><th>Who</th><th>Goal</th><th>What success looks like</th></tr></thead><tbody><tr><td>Passenger</td><td>Pay in seconds and always know if it worked</td><td>No second-guessing after the result screen</td></tr><tr><td>Driver</td><td>Get fast, clear proof of payment, even on weak network</td><td>He never has to argue or guess</td></tr><tr><td>Business</td><td>Fewer cash disputes, more repeat QR use</td><td>Passengers trust QR enough to choose it again</td></tr></tbody></table></div>
+      </div>
+    </section>
+    <section class="ss" id="persona">
+      <h2>Persona</h2>
+      <div class="c">
+<p class="t16">Two people use one payment from opposite sides. These are working personas built from my own observations, not from interviews.</p>
+<div class="personas"><div><img src="assets/qr-persona-passenger.webp?v=2" alt="Passenger persona illustration" width="120" height="120" loading="lazy"><b>Passenger</b><span>Pay in seconds and know it worked.</span></div><div><img src="assets/qr-persona-driver.webp?v=2" alt="Driver persona illustration" width="120" height="120" loading="lazy"><b>Driver</b><span>Get clear proof of payment, even on weak network.</span></div></div>
+      </div>
+    </section>
+    <section class="fs" id="flow">
+      <div class="ft"><h2>User Flow</h2>
+<p class="t16">Passenger and driver go through one payment together. They are on two screens, but waiting for the same answer.</p>
+<p class="t16"><b>If it is slow</b>, the driver sees a gentle warning and can tap "Passenger says they've paid". This starts a real re-check with the bank instead of trusting anyone's word. If it is still stuck, he is told it is not a failure and he will not be paid twice.<br><b>If it fails</b>, both sides are told plainly that no money was lost, and get two ways forward: try again, or switch to cash.<br>The idea holding it together: Passenger and driver are never each other's proof. They both wait for the same source of truth and hear the same answer, together.</p>
+      </div>
+      <img class="pan" src="assets/qr-flow.webp?v=2" alt="User flow from ride end through scan, bank confirmation, success, failure, pending and confirmed states for rider and driver" loading="lazy">
+    </section>
+    <section class="fs" id="decisions">
+      <div class="ft"><h2>Design Decisions</h2>
+<h3 class="sub3">When a payment fails</h3>
+<p class="t16">Both the Passenger and the driver see an honest, direct message: "Payment didn't go through" or "Payment not received". It also says right away that no money was taken, so nobody panics. Two easy options follow: try again, or switch to cash.</p>
+<h3 class="sub3">When the answer is unclear</h3>
+<p class="t16">I added a "re-checking payment" step, so the app checks directly with the bank again instead of guessing. It also says clearly that there will be no double charge, even if the payment confirms later.</p>
+      </div>
+      <div class="decs">
+<div class="dec"><div class="dec-top"><img class="pin" src="assets/qr-pin.png" alt="" width="56" height="48"><span>01</span></div><div class="dec-body amber"><h3>Driver QR or Passenger QR</h3><p>The driver shows the QR. The fare is already fixed on the driver's side, so there is no chance of the Passenger paying a wrong amount.</p></div></div>
+<div class="dec"><div class="dec-top"><img class="pin" src="assets/qr-pin.png" alt="" width="56" height="48"><span>02</span></div><div class="dec-body blue"><h3>Static QR or Dynamic QR</h3><p>I chose static. It is fast, simple and reliable, and it is easy on low-network, low-price phones. It puts less pressure on the system. Dynamic QR would put more pressure on the system and would need a stable network.</p></div></div>
+<div class="dec"><div class="dec-top"><img class="pin" src="assets/qr-pin.png" alt="" width="56" height="48"><span>03</span></div><div class="dec-body red"><h3>Instant success or Payment verification</h3><p>I chose payment verification. A payment should only be marked successful after it is confirmed. This helps prevent fake confirmations and builds trust between Passengers and drivers.</p></div></div>
+      </div>
+    </section>
+    <section class="fs" id="final">
+      <div class="ft"><h2>Passenger screens</h2></div>
+      <div class="scr"><figure><img class="pan" src="assets/qr-p1.webp?v=2" alt="Complete your payment screen with Bangla QR, bKash and cash options" loading="lazy" width="238" height="452"><figcaption>Shows the driver, the fare, and the payment options all in one screen — so there's no separate step just for picking how to pay.</figcaption></figure><figure><img class="pan" src="assets/qr-p2.webp?v=2" alt="Camera screen scanning the driver's QR code" loading="lazy" width="238" height="452"><figcaption>A normal camera screen. The amount is already fixed, so scanning is the only thing left to do here.</figcaption></figure><figure><img class="pan" src="assets/qr-p3.webp?v=2" alt="PIN entry screen with payment details" loading="lazy" width="238" height="452"><figcaption>One separate screen just for the PIN, so the Passenger isn't rushed while entering something sensitive.</figcaption></figure></div>
+      <div class="scr"><figure><img class="pan" src="assets/qr-p4.webp?v=2" alt="Confirming payment screen with slow network notice" loading="lazy" width="238" height="452"><figcaption>No button here on purpose — only the bank can finish this step, so the Passenger just waits and watches.</figcaption></figure><figure><img class="pan" src="assets/qr-p5.webp?v=2" alt="Payment successful screen with full receipt" loading="lazy" width="238" height="452"><figcaption>A big green check plus a full receipt, so the Passenger has real proof, not just a message on screen.</figcaption></figure><figure><img class="pan" src="assets/qr-p6.webp?v=2" alt="Payment didn't go through screen with retry and cash options" loading="lazy" width="238" height="452"><figcaption>Says clearly the payment wasn't completed, and gives two simple ways forward — try again, or pay cash.</figcaption></figure></div>
+    </section>
+    <section class="fs">
+      <div class="ft"><h2>Driver screens</h2></div>
+      <div class="scr"><figure><img class="pan" src="assets/qr-d1.webp?v=2" alt="Ride completed screen showing fare due" loading="lazy" width="238" height="452"><figcaption>Shows exactly who to collect from and how much, right when the ride ends. One button to start collecting payment.</figcaption></figure><figure><img class="pan" src="assets/qr-d2.webp?v=2" alt="Driver QR screen with live status and weak network warning" loading="lazy" width="238" height="452"><figcaption>QR, live status, and the weak-network warning are shown together on one screen — so the driver doesn't have to move to a new screen just to see why it's taking longer.</figcaption></figure><figure><img class="pan" src="assets/qr-d3.webp?v=2" alt="Re-checking this payment screen" loading="lazy" width="238" height="452"><figcaption>This appears after the driver taps "Passenger says they've paid." It's a real check with the bank, not just trusting the driver's tap — and it promises no double charge either way.<span class="time">Time: 0-2 Min</span></figcaption></figure></div>
+      <div class="scr"><figure><img class="pan" src="assets/qr-d4.webp?v=2" alt="Taking longer than usual screen" loading="lazy" width="238" height="452"><figcaption>Shows up when the bank still hasn't answered after a while. Tells the driver clearly this isn't a failure yet, so he doesn't panic or blame the Passenger too early.<span class="time">Time: 2 Min+</span></figcaption></figure><figure><img class="pan" src="assets/qr-d5.webp?v=2" alt="Payment not received screen" loading="lazy" width="238" height="452"><figcaption>This is the final "no" — the QR session has timed out. Says plainly no money was taken, so the driver isn't left wondering if the Passenger got scammed.</figcaption></figure><figure><img class="pan" src="assets/qr-d6.webp?v=2" alt="Payment received screen with receipt" loading="lazy" width="238" height="452"><figcaption>Full receipt with transaction ID, so the driver has real proof, not just a message on screen.</figcaption></figure></div>
+    </section>
+    <section class="ss" style="padding-top:130px" id="trust">
+      <h2>Trust Pattern</h2>
+      <div class="c">
+<h3 class="sub3">How to tell a real payment from a pending one, at a glance</h3>
+<p class="t16">Colour, shape and a light animation work together, so the meaning is clear without reading a word.</p>
+<div class="tblw"><table class="tbl"><colgroup><col style="width:104px"><col style="width:112px"><col style="width:244px"><col style="width:137px"><col></colgroup><thead><tr><th>State</th><th>Color</th><th>Shape</th><th>Motion</th><th>Mean</th></tr></thead><tbody><tr><td>Pending</td><td>Amber</td><td>Spinner or hour glass</td><td>Moving</td><td>Still working, not final</td></tr><tr><td>Confirmed</td><td>Solid Green</td><td>Stamp seal with a check</td><td>Stamps in once</td><td>Done, for real</td></tr><tr><td>Failed</td><td>Red</td><td>Circle with an exclamation mark</td><td>Still</td><td>Stopped. A next step is offered</td></tr></tbody></table></div>
+      </div>
+    </section>
+    <section class="ss" id="edge">
+      <h2>Edge Cases</h2>
+      <div class="c">
+<ol class="ol"><li><b>Payment goes through, but does not show on the driver's app.</b><span>The Passenger's money has been deducted, but the driver still sees "Payment verification pending". The driver is not treated as paid until "Payment confirmed" actually shows. Verification keeps running in the background until then.</span></li><li><b>The driver has very bad network.</b><span>A retry and refresh-status option is available, and a clear low-connectivity state is shown, designed with the same care as the happy path.</span></li><li><b>The Passenger's payment fails.</b><span>The Passenger can retry the payment or choose another payment method.</span></li><li><b>The Passenger pays cash after waiting too long, and the QR payment comes through later.</b><span>Sometimes the wait is just too long and the Passenger pays cash instead. That is fine, but it raises a real risk: what if the QR payment still goes through afterwards?</span></li></ol>
+<p class="t16">Switching to cash is not only a screen change. The moment someone chooses cash, the pending QR payment is cancelled in the background, so it should not complete after that point.</p>
+      </div>
+    </section>
+    <section class="ss" id="outcome">
+      <h2>Outcome</h2>
+      <div class="c">
+<p class="t16">This design has not launched yet, so there are no live numbers. Here is what I would expect, and how I would check it after launch.</p>
+<div class="tblw"><table class="tbl"><colgroup><col><col></colgroup><thead><tr><th>Expected result</th><th>How I would measure it</th></tr></thead><tbody><tr><td>Fewer cash disputes at ride end</td><td>Dispute tickets per 1,000 rides</td></tr><tr><td>More Passengers choosing Bangla QR again</td><td>Repeat QR use per Passenger</td></tr><tr><td>Fewer "paid but not received" complaints</td><td>Support tickets tagged payment unclear</td></tr><tr><td>A faster ride end</td><td>Time from ride end to confirmed payment</td></tr></tbody></table></div>
+      </div>
+    </section>
+    <section class="ss" id="reflections">
+      <h2>Reflections</h2>
+      <div class="c">
+<ul class="bl g16"><li><b>A payment screen is a promise.</b> Showing "success" early to feel fast would break the one thing this feature depends on, which is trust.</li><li><b>Question your own first draft.</b> My early version let each side tap its own success. I removed it once I saw it was the exact fake-confirmation risk I was trying to prevent.</li><li><b>Don't hard-code one provider.</b> Bangla QR works with any, so the design should too.</li><li><b>Fewer screens matter more on small, slow phones.</b> Merging steps saved taps without hiding anything important.</li></ul>
+      </div>
+    </section>
+    <section class="ss" id="next">
+      <h2>What I would do next</h2>
+      <div class="c">
+<ol class="nums"><li>Test with real drivers on low-end Android phones over real 3G and 4G.</li><li>Set the waiting and timeout windows from real bank confirmation times.</li><li>Design the support path for payments that stay unresolved.</li></ol>
+      </div>
+    </section>
+  </main>
+</div>
+<footer class="foot">
+    <span>© 2026 Rayhan Raju</span>
+    <div class="social">
+      <a href="https://www.linkedin.com/in/hirayhanraju/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ic" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.66602 6.66675V11.3334" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M7.33398 8.66675V11.3334M7.33398 8.66675C7.33398 7.56215 8.22938 6.66675 9.33398 6.66675C10.4386 6.66675 11.334 7.56215 11.334 8.66675V11.3334M7.33398 8.66675V6.66675" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M4.75 4.49992H4.66667M4.83333 4.49992C4.83333 4.59197 4.75871 4.66659 4.66667 4.66659C4.57462 4.66659 4.5 4.59197 4.5 4.49992C4.5 4.40787 4.57462 4.33325 4.66667 4.33325C4.75871 4.33325 4.83333 4.40787 4.83333 4.49992Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M2 8C2 5.17157 2 3.75736 2.87868 2.87868C3.75736 2 5.17157 2 8 2C10.8284 2 12.2427 2 13.1213 2.87868C14 3.75736 14 5.17157 14 8C14 10.8284 14 12.2427 13.1213 13.1213C12.2427 14 10.8284 14 8 14C5.17157 14 3.75736 14 2.87868 13.1213C2 12.2427 2 10.8284 2 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></a>
+      <a href="https://x.com/hirayhanraju" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><svg class="ic" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 14L7.03227 8.96773M8.96773 7.03227L14 14H10.6667L7.03227 8.96773L2 2H5.33333L8.96773 7.03227ZM14 2L8.96773 7.03227" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></a>
+      <a href="https://dribbble.com/hirayhanraju" target="_blank" rel="noopener" aria-label="Dribbble" title="Dribbble"><svg class="ic" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14.6673 7.99992C14.6673 11.6818 11.6825 14.6666 8.00065 14.6666C4.31875 14.6666 1.33398 11.6818 1.33398 7.99992C1.33398 4.31802 4.31875 1.33325 8.00065 1.33325C11.6825 1.33325 14.6673 4.31802 14.6673 7.99992Z" stroke="currentColor"/><path d="M14.6667 8.84301C14.0488 8.72715 13.4133 8.66675 12.7648 8.66675C9.19653 8.66675 6.0229 10.4951 4 13.3334" stroke-linejoin="round" stroke="currentColor"/><path d="M12.6673 3.33325C10.581 5.7782 7.44592 7.33325 3.9404 7.33325C3.04356 7.33325 2.17097 7.23145 1.33398 7.03905" stroke-linejoin="round" stroke="currentColor"/><path d="M9.74455 14.6667C9.91162 13.8573 9.99935 13.0191 9.99935 12.1605C9.99935 7.9498 7.88888 4.23097 4.66602 2" stroke-linejoin="round" stroke="currentColor"/></svg></a>
+      <a href="https://www.behance.net/hirayhanraju" target="_blank" rel="noopener" aria-label="Behance" title="Behance"><svg class="ic" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.66602 8.00008C1.66602 5.01452 1.66602 3.52174 2.59351 2.59424C3.52101 1.66675 5.01379 1.66675 7.99935 1.66675C10.9849 1.66675 12.4777 1.66675 13.4052 2.59424C14.3327 3.52174 14.3327 5.01452 14.3327 8.00008C14.3327 10.9856 14.3327 12.4784 13.4052 13.4059C12.4777 14.3334 10.9849 14.3334 7.99935 14.3334C5.01379 14.3334 3.52101 14.3334 2.59351 13.4059C1.66602 12.4784 1.66602 10.9856 1.66602 8.00008Z" stroke-linejoin="round" stroke="currentColor"/><path d="M4.5 7.99008V6.00336C4.5 5.8153 4.65437 5.66284 4.84478 5.66284H6.16331C6.45657 5.66284 6.75797 5.7133 6.9765 5.90642C7.2103 6.11298 7.43703 6.43298 7.42577 6.86068C7.4127 7.35948 7.0485 7.94902 6.51487 7.99008C6.46223 7.99413 6.40991 7.99738 6.35741 7.99996M4.5 7.99008C4.52181 7.99008 4.54338 7.9901 4.56472 7.99014M4.5 7.99008V9.97842C4.5 10.1665 4.65439 10.3187 4.84479 10.3206C5.60524 10.3279 6.04769 10.3549 6.51487 10.3189C7.0485 10.2778 7.4127 9.68828 7.42577 9.18948C7.43703 8.76182 7.2103 8.44182 6.9765 8.23522C6.80613 8.08464 6.58539 8.02079 6.35741 7.99996M4.5 7.99008L4.56472 7.99014M6.35741 7.99996C5.88952 8.02287 5.40762 7.99169 4.56472 7.99014M6.35741 7.99996C6.29296 7.99407 6.22794 7.99162 6.16331 7.99162L4.56472 7.99014M11.1964 9.97708C10.9042 10.2601 9.48123 10.8196 8.96857 9.34708C8.9153 9.20008 8.8729 8.88302 8.89763 8.63808M8.89763 8.63808C8.93983 8.22102 9.1239 7.63602 9.8071 7.39728C10.7855 7.05542 11.4008 8.00442 11.5601 8.63808H8.89763ZM9.7253 6.00072H10.6321" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></a>
+    </div>
+  </footer>
+</div>
+<script src="script.js?v=24"></script>
+</body>
+</html>
