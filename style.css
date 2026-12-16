@@ -498,3 +498,11 @@ body{font-feature-settings:"cv11" 1}
 @media (max-width:560px){.scr{grid-template-columns:1fr}.personas{gap:24px}.cs .dl.dl3{grid-template-columns:1fr}}
 @media (max-width:1000px){.yo .cs{grid-template-columns:minmax(0,1fr);gap:28px}}
 .hero-vid{width:100%;height:auto;display:block;background:#f6f6f6}
+/* v6: Stack Sans Headline for headings (per Figma) */
+:root{--head:"Stack Sans Headline",var(--font)}
+.cs-page h1,.cs-page h2,.cs-page h3,.home .project .meta h3{font-family:var(--head);font-weight:400;color:#121212;letter-spacing:0}
+.home .project .meta h3{font-size:20px;line-height:28px;color:#151515}
+.dm .cs-title h1,.dm .fs h2,.dmh .cs-title h1{font-family:var(--head)}
+.dmh .fs h2{font-family:var(--head)}
+.kpi-h b{font-family:var(--head);font-weight:400}
+.cs-title h1{line-height:normal}
